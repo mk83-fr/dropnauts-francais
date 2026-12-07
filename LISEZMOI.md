@@ -1,4 +1,4 @@
-# Traduction française de Dropnauts (v0.1.0)
+# Traduction française de Dropnauts (v0.2.0)
 
 Mod qui ajoute le français à Dropnauts (version navigateur, beta.dropnauts.com).
 
@@ -9,8 +9,9 @@ Mod qui ajoute le français à Dropnauts (version navigateur, beta.dropnauts.com
 - Forces terrestres, milice et renforts
 - Notifications de la base
 - Panneau de la colonie et panneau du vaisseau
+- Catégories et tuiles de construction, panneau Opérations (programmé, ramassages), extraction, objectifs de la carte, formulaire d'avis
 
-Restent en anglais pour l'instant : les noms des bâtiments, les tutoriels, les événements et une partie des écrans Planète et Galaxie.
+Restent en anglais pour l'instant : les noms complets des bâtiments dans les infobulles, les tutoriels, les événements et une partie des écrans Planète et Galaxie.
 
 ## Contenu du dossier
 

@@ -1,8 +1,8 @@
 {
   "id": "mickael.francais",
   "name": "Traduction française",
-  "version": "0.1.0",
-  "description": "Traduit Dropnauts en français (menus, interface, colonie, vaisseau). Choisir la langue « fr » dans Réglages.",
+  "version": "0.2.0",
+  "description": "Traduit Dropnauts en français (menus, interface, construction, colonie, vaisseau, opérations). Choisir la langue « fr » dans Réglages.",
   "author": "Mickael",
   "files": {
     "i18n": [
