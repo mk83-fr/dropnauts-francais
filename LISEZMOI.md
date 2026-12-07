@@ -31,12 +31,12 @@ Le jeu charge les mods depuis une adresse web. Le site qui les héberge doit aut
 1. Créez un compte gratuit sur github.com.
 2. Créez un dépôt public, par exemple `dropnauts-francais`.
 3. Envoyez-y `mod.json`, `fr.json` et `francais.js` (bouton « Add file » puis « Upload files »).
-4. L'adresse du mod sera :
-   `https://cdn.jsdelivr.net/gh/VOTRE-PSEUDO/dropnauts-francais@main/`
+4. Dans les réglages du dépôt, ouvrez **Pages**, choisissez la branche **main** et enregistrez. L'adresse du mod sera :
+   `https://VOTRE-PSEUDO.github.io/dropnauts-francais/`
    (remplacez VOTRE-PSEUDO par votre nom d'utilisateur GitHub, et gardez le `/` final)
 5. Dans le jeu : menu principal → **Mods** → collez l'adresse dans **URL du mod** → **Add mod**.
 6. Activez le mod, puis redémarrez le jeu (rechargez la page).
 7. Dans **Mods**, activez **Autoriser le code** pour ce mod : le jeu restera en français à chaque démarrage.
    Sans cette option, il faut choisir la langue **fr** dans **Réglages** après chaque redémarrage.
 
-Si vous modifiez `fr.json` plus tard, jsDelivr peut garder l'ancienne version en cache pendant quelques heures.
+Le mod de Mickael est à l'adresse `https://mickaelvar83-del.github.io/dropnauts-francais/`. Après une mise à jour sur GitHub, la nouvelle version est disponible en une ou deux minutes.
