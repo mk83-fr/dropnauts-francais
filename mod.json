@@ -1,8 +1,8 @@
 {
   "id": "mickael.francais",
   "name": "Traduction française",
-  "version": "0.4.0",
-  "description": "Traduit Dropnauts en français (menus, interface, construction, colonie, vaisseau, objectifs, notifications, astuces, vue Planète, appui aérien). Activer « Autoriser le code » pour garder le français à chaque démarrage.",
+  "version": "0.5.0",
+  "description": "Traduit Dropnauts en français (menus, interface, construction, colonie, vaisseau, objectifs, notifications, astuces, vue Planète, appui aérien, tutoriels). Activer « Autoriser le code » pour garder le français à chaque démarrage.",
   "author": "Mickael",
   "files": {
     "i18n": [
