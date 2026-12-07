@@ -1,11 +1,19 @@
 // Traduction française — met le jeu en français dès que le mod est activé,
 // au menu principal comme en partie. Pour revenir à l'anglais, désactiver le mod.
+// Retraduit aussi les anciens messages du Fil, enregistrés en anglais avant le mod.
+const BASE = new URL(".", import.meta.url).href;
+
 export default function setup() {
+  forceFrench();
+  setTimeout(() => { startRetro().catch((e) => console.warn("[francais] retro", e)); }, 3000);
+}
+
+// ---------- 1. Langue forcée en français ----------
+function forceFrench() {
   const settings = () => {
     const s = window.__sys && window.__sys.settings;
     return s && typeof s.set === "function" ? s : null;
   };
-  // Au démarrage : on force le français (le jeu lit la langue avant le chargement des mods).
   let forced = false;
   const start = setInterval(() => {
     const s = settings();
@@ -15,10 +23,100 @@ export default function setup() {
     clearInterval(start);
   }, 200);
   setTimeout(() => clearInterval(start), 60000);
-  // Ensuite : si la langue repasse en anglais (chargement d'une partie, réglage), on la remet.
   setInterval(() => {
     const s = settings();
     if (!s || !forced) return;
     if (s.get("gameplay", "language") !== "fr") s.set("gameplay", "language", "fr");
   }, 2000);
+}
+
+// ---------- 2. Retraduction des anciens messages ----------
+const PH = /\{([\w]+)(?:\|[\w]+)?\}/g;
+const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const PREFIX = /^(n|raid|subwar|hz|enc|tl|army|inbox|p\.director)\./;
+
+async function loadEnglish() {
+  const srcs = [...new Set(performance.getEntriesByType("resource").map((e) => e.name)
+    .filter((n) => /\.js(\?|$)/.test(n) && n.startsWith(location.origin)))];
+  const EN = {};
+  const re = /"((?:[a-z][a-zA-Z0-9_-]*)(?:\.[a-zA-Z0-9_-]+)+)":"((?:[^"\\]|\\.)*)"/g;
+  for (const src of srcs) {
+    let txt;
+    try { txt = await (await fetch(src)).text(); } catch (e) { continue; }
+    let m;
+    while ((m = re.exec(txt))) {
+      if (!PREFIX.test(m[1]) || m[1] in EN) continue;
+      try { EN[m[1]] = JSON.parse('"' + m[2] + '"'); } catch (e) { /* ignore */ }
+    }
+  }
+  return EN;
+}
+
+function compile(en, fr) {
+  const names = [];
+  const lits = en.replace(/\.$/, "").split(/\{[\w|]+\}/);
+  let m; PH.lastIndex = 0;
+  while ((m = PH.exec(en))) names.push(m[1]);
+  const litLen = lits.join("").replace(/[\s·:,—-]/g, "").length;
+  if (litLen < 5) return null;
+  const body = lits.map(esc).join("(.+?)");
+  return { re: new RegExp("^" + body + "\\.?$", "is"), names, fr, first: lits[0].trim().slice(0, 3).toLowerCase() };
+}
+
+async function startRetro() {
+  const [fr, extra, EN] = await Promise.all([
+    fetch(BASE + "fr.json").then((r) => r.json()),
+    fetch(BASE + "retro.json").then((r) => r.json()).catch(() => []),
+    loadEnglish(),
+  ]);
+  const pairs = [];
+  for (const k in fr) if (EN[k] && EN[k] !== fr[k] && /\{|\s/.test(EN[k])) pairs.push([EN[k], fr[k]]);
+  for (const p of extra) pairs.push(p);
+  const buckets = new Map();
+  const generic = [];
+  for (const [en, f] of pairs) {
+    const c = compile(en, f);
+    if (!c) continue;
+    if (c.first.length < 3) generic.push(c);
+    else { if (!buckets.has(c.first)) buckets.set(c.first, []); buckets.get(c.first).push(c); }
+  }
+  const translate = (s) => {
+    const t = s.trim();
+    if (t.length < 6) return null;
+    const list = (buckets.get(t.slice(0, 3).toLowerCase()) || []).concat(generic);
+    for (const c of list) {
+      const m = c.re.exec(t);
+      if (!m) continue;
+      const vals = {};
+      c.names.forEach((n, i) => { if (!(n in vals)) vals[n] = m[i + 1]; });
+      let out = c.fr.replace(PH, (_, n) => (n in vals ? vals[n] : ""));
+      const upper = /[A-Z]/.test(t) && t === t.toUpperCase();
+      if (upper) out = out.toUpperCase();
+      if (/\.$/.test(t) && !/[.!?]$/.test(out)) out += ".";
+      return s.replace(t, out);
+    }
+    return null;
+  };
+  const done = new WeakMap();
+  const fixNode = (node) => {
+    if (node.nodeType !== 3) return;
+    const v = node.nodeValue;
+    if (!v || done.get(node) === v) return;
+    const out = translate(v);
+    if (out && out !== v) node.nodeValue = out;
+    done.set(node, node.nodeValue);
+  };
+  const SEL = "#ui-inbox, .ui-log, [class*='toast'], [class*='alert'], [class*='notice']";
+  const scan = (root) => {
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    let n; while ((n = w.nextNode())) fixNode(n);
+  };
+  const scanAll = () => document.querySelectorAll(SEL).forEach(scan);
+  scanAll();
+  let pending = false;
+  new MutationObserver(() => {
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(() => { pending = false; scanAll(); });
+  }).observe(document.body, { subtree: true, childList: true, characterData: true });
 }

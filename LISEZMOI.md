@@ -1,4 +1,4 @@
-# Traduction française de Dropnauts (v0.9.0)
+# Traduction française de Dropnauts (v0.9.1)
 
 Mod qui ajoute le français à Dropnauts (version navigateur, beta.dropnauts.com).
 
@@ -23,7 +23,8 @@ Restent en anglais pour l'instant : les noms complets des bâtiments dans les in
 
 - `mod.json` : la fiche du mod
 - `fr.json` : les traductions
-- `francais.js` : petit script qui remet le français à chaque démarrage
+- `francais.js` : petit script qui remet le français à chaque démarrage et retraduit les anciens messages du Fil
+- `retro.json` : modèles de messages que le jeu écrit en dur en anglais
 - `LISEZMOI.md` : ce fichier
 
 ## Installation

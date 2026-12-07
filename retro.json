@@ -1,0 +1,8 @@
+[
+ ["WAR — {a} is sacked by the {b} ({c}): {n} townsfolk dead, the {d} garrison broken", "GUERRE — {a} est mis à sac par {b} ({c}) : {n} habitants tués, la garnison de {d} est brisée"],
+ ["{a} is sacked by the {b} ({c}): {n} townsfolk dead, the {d} garrison broken", "{a} est mis à sac par {b} ({c}) : {n} habitants tués, la garnison de {d} est brisée"],
+ ["SOLAR FLARE AT {a} IN {n} S — SENSORS, RADAR AND SHIELD RECHARGE DOWN · CAS COMMS DELAYED", "ÉRUPTION SOLAIRE À {a} DANS {n} S — CAPTEURS, RADAR ET RECHARGE DES BOUCLIERS HORS SERVICE · COMMUNICATIONS D'APPUI AÉRIEN RETARDÉES"],
+ ["Solar flare warning at {a}: sensors blind in {n} s for about {m} min{x}", "Alerte d'éruption solaire à {a} : capteurs aveugles dans {n} s pendant environ {m} min{x}"],
+ ["RADAR: RAID ON {a} FROM THE {b} · ARRIVING IN {t}", "RADAR : RAID SUR {a} DEPUIS LE {b} · ARRIVÉE DANS {t}"],
+ ["WAR RAID: {a} ARE MASSING AGAINST {b} · {v} VEHICLES, {w} AIRCRAFT · THEY STRIKE IN {m} MIN", "RAID DE GUERRE : {a} SE RASSEMBLE CONTRE {b} · {v} VÉHICULES, {w} APPAREILS · ATTAQUE DANS {m} MIN"]
+]
