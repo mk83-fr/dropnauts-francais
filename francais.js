@@ -1,21 +1,24 @@
-// Traduction française — remet automatiquement la langue « fr » au démarrage.
-// Le jeu lit la langue avant le chargement des mods : sans ce script, il repasse en anglais.
+// Traduction française — met le jeu en français dès que le mod est activé,
+// au menu principal comme en partie. Pour revenir à l'anglais, désactiver le mod.
 export default function setup() {
-  const wanted = () => {
-    try {
-      const s = JSON.parse(localStorage.getItem("megaship.settings") || "{}");
-      const lang = s && s.gameplay && s.gameplay.language;
-      return !lang || lang === "fr"; // français par défaut, sauf si le joueur a choisi une autre langue
-    } catch (e) { return true; }
+  const settings = () => {
+    const s = window.__sys && window.__sys.settings;
+    return s && typeof s.set === "function" ? s : null;
   };
-  if (!wanted()) return;
-  const apply = () => {
-    const settings = window.__sys && window.__sys.settings;
-    if (!settings || typeof settings.set !== "function") return false;
-    settings.set("gameplay", "language", "fr");
-    return true;
-  };
-  if (apply()) return;
-  let tries = 0;
-  const timer = setInterval(() => { if (apply() || ++tries > 150) clearInterval(timer); }, 200);
+  // Au démarrage : on force le français (le jeu lit la langue avant le chargement des mods).
+  let forced = false;
+  const start = setInterval(() => {
+    const s = settings();
+    if (!s) return;
+    s.set("gameplay", "language", "fr");
+    forced = true;
+    clearInterval(start);
+  }, 200);
+  setTimeout(() => clearInterval(start), 60000);
+  // Ensuite : si la langue repasse en anglais (chargement d'une partie, réglage), on la remet.
+  setInterval(() => {
+    const s = settings();
+    if (!s || !forced) return;
+    if (s.get("gameplay", "language") !== "fr") s.set("gameplay", "language", "fr");
+  }, 2000);
 }

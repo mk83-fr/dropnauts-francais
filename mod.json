@@ -1,8 +1,8 @@
 {
   "id": "mickael.francais",
   "name": "Traduction française",
-  "version": "0.7.0",
-  "description": "Traduit Dropnauts en français (menus, interface, construction, colonie, vaisseau, objectifs, notifications, astuces, vue Planète, appui aérien, tutoriels, événements, armées, fiche soldat, équipement). Activer « Autoriser le code » pour garder le français à chaque démarrage.",
+  "version": "0.7.1",
+  "description": "Traduit Dropnauts en français. Activez le mod et « Autoriser le code » : le jeu passe en français tout seul, au menu comme en partie.",
   "author": "Mickael",
   "files": {
     "i18n": [

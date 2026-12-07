@@ -1,4 +1,4 @@
-# Traduction française de Dropnauts (v0.7.0)
+# Traduction française de Dropnauts (v0.7.1)
 
 Mod qui ajoute le français à Dropnauts (version navigateur, beta.dropnauts.com).
 
@@ -37,7 +37,8 @@ Le jeu charge les mods depuis une adresse web. Le site qui les héberge doit aut
    (remplacez VOTRE-PSEUDO par votre nom d'utilisateur GitHub, et gardez le `/` final)
 5. Dans le jeu : menu principal → **Mods** → collez l'adresse dans **URL du mod** → **Add mod**.
 6. Activez le mod, puis redémarrez le jeu (rechargez la page).
-7. Dans **Mods**, activez **Autoriser le code** pour ce mod : le jeu restera en français à chaque démarrage.
-   Sans cette option, il faut choisir la langue **fr** dans **Réglages** après chaque redémarrage.
+7. Dans **Mods**, activez **Autoriser le code** pour ce mod, puis rechargez la page : le jeu passe en français tout seul, au menu principal comme en partie. Pas besoin de toucher à la langue dans les Réglages.
+   Pour revenir à l'anglais, désactivez le mod.
+   Sans « Autoriser le code », il faut choisir la langue **fr** dans **Réglages** après chaque redémarrage.
 
 Le mod de Mickael est à l'adresse `https://mk83-fr.github.io/dropnauts-francais/`. Après une mise à jour sur GitHub, la nouvelle version est disponible en une ou deux minutes.
