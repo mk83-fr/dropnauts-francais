@@ -65,8 +65,8 @@ function compile(en, fr) {
 
 async function startRetro() {
   const [fr, extra, EN] = await Promise.all([
-    fetch(BASE + "fr.json").then((r) => r.json()),
-    fetch(BASE + "retro.json").then((r) => r.json()).catch(() => []),
+    fetch(BASE + "fr.json", { cache: "no-cache" }).then((r) => r.json()),
+    fetch(BASE + "retro.json", { cache: "no-cache" }).then((r) => r.json()).catch(() => []),
     loadEnglish(),
   ]);
   const pairs = [];
@@ -97,12 +97,29 @@ async function startRetro() {
     }
     return null;
   };
+  // Libellés fixes du Fil, construits par le jeu avant le passage en français.
+  const LABELS = {
+    "Mark all read": "Tout marquer comme lu", "Clear": "Effacer", "All": "Tout", "Alerts": "Alertes",
+    "Needs you": "À traiter", "Filter": "Filtrer", "Snooze": "Reporter", "Go to": "Aller à", "Feed": "Fil",
+    "Dismiss": "Ignorer", "Bring back": "Faire revenir", "Log": "Journal", "Everything": "Tout",
+    "Critical": "Critique", "Important": "Important", "Routine": "Routine", "Snoozed": "Reportés",
+    "Nothing here": "Rien ici", "All clear": "Rien à signaler", "Show": "Afficher", "unread": "non lus",
+  };
+  const CATS = { Crisis: "Crise", War: "Guerre", Economy: "Économie", "Colony and life": "Colonie et vie", Combat: "Combat", Ship: "Vaisseau" };
+  const translateLabel = (s) => {
+    const t = s.trim();
+    if (LABELS[t]) return s.replace(t, LABELS[t]);
+    const m = /^(Crisis|War|Economy|Colony and life|Combat|Ship)( · .*)$/.exec(t);
+    if (m) return s.replace(t, CATS[m[1]] + m[2]);
+    return null;
+  };
   const done = new WeakMap();
   const fixNode = (node) => {
     if (node.nodeType !== 3) return;
     const v = node.nodeValue;
     if (!v || done.get(node) === v) return;
-    const out = translate(v);
+    const inFeed = node.parentElement && node.parentElement.closest("#ui-inbox");
+    const out = (inFeed && translateLabel(v)) || translate(v);
     if (out && out !== v) node.nodeValue = out;
     done.set(node, node.nodeValue);
   };
