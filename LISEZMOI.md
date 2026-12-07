@@ -40,4 +40,4 @@ Le jeu charge les mods depuis une adresse web. Le site qui les héberge doit aut
 7. Dans **Mods**, activez **Autoriser le code** pour ce mod : le jeu restera en français à chaque démarrage.
    Sans cette option, il faut choisir la langue **fr** dans **Réglages** après chaque redémarrage.
 
-Le mod de Mickael est à l'adresse `https://mickaelvar83-del.github.io/dropnauts-francais/`. Après une mise à jour sur GitHub, la nouvelle version est disponible en une ou deux minutes.
+Le mod de Mickael est à l'adresse `https://mk83-fr.github.io/dropnauts-francais/`. Après une mise à jour sur GitHub, la nouvelle version est disponible en une ou deux minutes.
