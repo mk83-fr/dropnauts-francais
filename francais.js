@@ -19,9 +19,11 @@ async function startVehicules() {
     rules.push([new RegExp("\\b" + esc(up(en)) + "\\b", "g"), up(fr)]);
   }
   for (const [en, fr] of d.generiques) {
-    const tail = "(?=\\s[A-Z]{1,3}-\\d+\\b|$)";
+    const tail = "(?=\\s[A-Z]{1,3}-\\d+\\b)";
     rules.push([new RegExp("\\b" + esc(en) + tail, "g"), fr]);
     rules.push([new RegExp("\\b" + esc(up(en)) + tail, "g"), up(fr)]);
+    rules.push([new RegExp("^(\\s*)" + esc(en) + "(\\s*)$"), "$1" + fr + "$2"]);
+    rules.push([new RegExp("^(\\s*)" + esc(up(en)) + "(\\s*)$"), "$1" + up(fr) + "$2"]);
   }
   for (const [en, fr] of d.infos) {
     rules.push([new RegExp(esc(en), "g"), fr]);
