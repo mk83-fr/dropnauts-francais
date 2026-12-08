@@ -6,6 +6,9 @@ export default function setup() {
   const state = { build: false, god: false };
   let buildTimer = null, godTimer = null;
 
+  const hub = () => ship() && ship().hub;
+  const factions = () => { const c = G() && G().campaign; if (!c || !c.factions) return []; return Object.keys(c.factions).filter((k) => !k.startsWith("sf:")).map((k) => c.factions[k]); };
+  const TECHS = ["fortify","agronomy","extraction","fabrication","colonisation","power","medicine","training","soylentProcessing","logistics","lifesupport","bombardment","refitDrills","apRounds","nightOptics","towerMarksman","energyWeapons","reactorEfficiency","damageControl","cryptanalysis","governorAdmin","animalHusbandry","marketNetworks","occupationAdmin","workshopFabrication","armourPlating","advancedArmour","deepSurvey","sortieTurnaround","precisionCAS","tiltrotorRefit","airframeArmour","torpedoDefence","boardingPods","shieldRecharge"];
   const say = (t) => { if (msgEl) { msgEl.textContent = t; } };
   const need = (cond, why) => { if (!cond) { say(why); return false; } return true; };
 
@@ -17,6 +20,14 @@ export default function setup() {
     ["Nourriture au maximum", () => { const s = ship(); if (!need(s, "Pas en partie")) return; s.food = Math.max(s.food || 0, s.foodCap || 0); say("Nourriture : " + Math.round(s.food)); }],
     ["Vaisseau", null],
     ["Réparer le méga-vaisseau et le Kestrel", () => { const s = ship(); if (!need(s, "Pas en partie")) return; s.hull = 100; s.kestrelHp = 100; if (G()) G().kestrelHp = 100; say("Coque et Kestrel à 100 %"); }],
+    ["Équipage et colonie", null],
+    ["+100 population du méga-vaisseau", () => { const h = hub(); if (!need(h, "Pas en partie")) return; h.pop = (h.pop || 0) + 100; say("Population : " + h.pop); }],
+    ["Moral au maximum (équipage)", () => { const h = hub(); if (!need(h, "Pas en partie")) return; h.morale = 100; const m = G().campaign.crewMorale; if (m) { m.unpaid = false; m.unrest = 0; m.loss = 0; } for (const u of G().squad || []) if (typeof u.morale === "number") u.morale = 100; say("Moral à 100"); }],
+    ["Recherche", null],
+    ["Débloquer toute la recherche", () => { const h = hub(); if (!need(h && h.tech, "Pas en partie")) return; let n = 0; for (const id of TECHS) if (!h.tech.done.includes(id)) { h.tech.done.push(id); n++; } h.tech.current = null; h.tech.queue = []; h.tech.progress = 0; say(n + " technologie(s) débloquée(s)"); }],
+    ["Diplomatie", null],
+    ["Réputation maximale avec tous", () => { const f = factions(); if (!need(f.length, "Pas en partie")) return; for (const x of f) { x.rep = 100; x.stance = "friendly"; x.war = false; } say("Réputation 100 avec " + f.length + " factions"); }],
+    ["Pacte avec tous (fin des guerres)", () => { const f = factions(); if (!need(f.length, "Pas en partie")) return; for (const x of f) { x.war = false; x.pact = true; if (x.stance === "war" || x.stance === "hostile") x.stance = "neutral"; if (x.rep < 0) x.rep = 0; } say("Pactes signés avec " + f.length + " factions"); }],
     ["Base", null],
     ["Construction instantanée", "build"],
     ["Terminer les constructions en cours", () => { const n = finishAll(); say(n + " bâtiment(s) terminé(s)"); }],
@@ -24,6 +35,11 @@ export default function setup() {
     ["Soldats", null],
     ["Soigner l'escouade (sans réanimer)", () => { const n = healAll(); say(n + " soldat(s) soignés"); }],
     ["Mode dieu (escouade invincible)", "god"],
+    ["+1 niveau à toutes les compétences (max 5)", () => { const sq = G() && G().squad; if (!need(sq && sq.length, "Pas d'escouade")) return; let n = 0; for (const u of sq) { if (!u.skills) continue; for (const k of Object.keys(u.skills)) u.skills[k] = Math.min(5, (u.skills[k] || 0) + 1); u.xp = (u.xp || 0) + 100; n++; } say(n + " soldat(s) améliorés"); }],
+    ["Soigner les blessures de tous", () => { const sq = G() && G().squad; if (!need(sq && sq.length, "Pas d'escouade")) return; let n = 0; for (const u of sq) { if (u.dead || u._dead) continue; if (Array.isArray(u.wounds) && u.wounds.length) { u.wounds.length = 0; n++; } u.limp = 0; u.legHurt = 0; u.armHurt = 0; } say(n + " soldat(s) soigné(s)"); }],
+    ["Ressusciter les soldats tombés (en mission)", () => { let n = 0; for (const u of (G() && G().squad) || []) { if (u.dead || u._dead || u.downed || u._downed) { u.dead = u._dead = u.downed = u._downed = false; if (u.maxHp) u.hp = u.maxHp; n++; } } say(n + " soldat(s) relevé(s)"); }],
+    ["Combat", null],
+    ["Tuer tous les ennemis (en mission)", () => { const g = G(); if (!need(g && g.enemies && g.enemies.length, "Aucun ennemi")) return; let n = 0; for (const e of g.enemies.slice()) { if (e.alive === false || e.dead) continue; try { e.damage(1e6, null, g); n++; } catch (err) { try { e.hp = 0; e.alive = false; n++; } catch (_) {} } } say(n + " ennemi(s) éliminé(s)"); }],
     ["Remplir les grenades", () => { let n = 0; for (const u of friendly()) { if (typeof u.grenades === "number") { u.grenades = Math.max(u.grenades, 4); n++; } } say(n + " soldat(s) réarmés en grenades"); }],
   ];
 
