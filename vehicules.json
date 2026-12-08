@@ -1,0 +1,112 @@
+{
+ "noms": [
+  [
+   "Scout Bike",
+   "Moto de reconnaissance"
+  ],
+  [
+   "Cargo Truck",
+   "Camion cargo"
+  ],
+  [
+   "Picket Walker",
+   "Marcheur sentinelle"
+  ],
+  [
+   "Bastion Walker",
+   "Marcheur bastion"
+  ],
+  [
+   "Engineer Dozer",
+   "Bulldozer du génie"
+  ],
+  [
+   "Field Ambulance",
+   "Ambulance de campagne"
+  ],
+  [
+   "Hover-sled",
+   "Aéroglisseur"
+  ],
+  [
+   "Snow Crawler",
+   "Chenillette des neiges"
+  ],
+  [
+   "SP Howitzer",
+   "Obusier automoteur"
+  ],
+  [
+   "AA Half-track",
+   "Semi-chenillé antiaérien"
+  ]
+ ],
+ "generiques": [
+  [
+   "Tank",
+   "Char"
+  ],
+  [
+   "Walker",
+   "Marcheur"
+  ]
+ ],
+ "infos": [
+  [
+   "fast open 4x4, pintle MG, 3 seats",
+   "4x4 ouvert rapide, mitrailleuse sur pivot, 3 places"
+  ],
+  [
+   "8x8, autocannon turret, carries 6",
+   "8x8, tourelle à canon automatique, transporte 6"
+  ],
+  [
+   "tracked, 120 mm cannon + coax MG",
+   "chenillé, canon de 120 mm + mitrailleuse coaxiale"
+  ],
+  [
+   "steps over low cover; rotary cannon + rocket box; 1 pilot",
+   "enjambe les couverts bas ; canon rotatif + lance-roquettes ; 1 pilote"
+  ],
+  [
+   "fast scout, 2 seats, unarmed",
+   "éclaireur rapide, 2 places, non armé"
+  ],
+  [
+   "armoured 6x6, carries 7, unarmed",
+   "6x6 blindé, transporte 7, non armé"
+  ],
+  [
+   "light biped, 1 pilot; quick, steps over low cover; twin light autocannon; thin armour",
+   "bipède léger, 1 pilote ; rapide, enjambe les couverts bas ; double canon automatique léger ; blindage mince"
+  ],
+  [
+   "heavy quadruped siege walker; crew 3 + 4 passengers; heavy armour; siege cannon + coax MG; strides over low cover and your own houses",
+   "marcheur de siège quadrupède lourd ; équipage de 3 + 4 passagers ; blindage lourd ; canon de siège + mitrailleuse coaxiale ; enjambe les couverts bas et vos propres maisons"
+  ],
+  [
+   "tracked engineer dozer: digs berms, clears rubble and wrecks, grades roads, pushes through fences; pintle MG",
+   "bulldozer du génie chenillé : creuse des talus, dégage gravats et épaves, nivelle les routes, enfonce les clôtures ; mitrailleuse sur pivot"
+  ],
+  [
+   "armoured 4x4 field ambulance: 4 litters, stabilises casualties aboard, restocks dressings when parked",
+   "ambulance de campagne 4x4 blindée : 4 brancards, stabilise les blessés à bord, réapprovisionne les pansements à l'arrêt"
+  ],
+  [
+   "fast hover scout, pintle MG, 4 seats; crosses shallow water; thin hull",
+   "éclaireur aéroglisseur rapide, mitrailleuse sur pivot, 4 places ; traverse les eaux peu profondes ; coque mince"
+  ],
+  [
+   "articulated tracked carrier, heated cab, 8 seats, light MG",
+   "transporteur chenillé articulé, cabine chauffée, 8 places, mitrailleuse légère"
+  ],
+  [
+   "tracked 155 mm howitzer: indirect fire 40-140 m on what your side can see; deploys 3 s at the halt; RMB a hostile or Ctrl+RMB ground for a fire mission",
+   "obusier chenillé de 155 mm : tir indirect de 40 à 140 m sur ce que votre camp voit ; se déploie en 3 s à l'arrêt ; clic droit sur un hostile ou Ctrl + clic droit sur le sol pour une mission de tir"
+  ],
+  [
+   "quad 25 mm on a half-track: hunts aircraft first (own 90 m radar, 120 m reach), shoots ground targets at reduced effect",
+   "quadruple 25 mm sur semi-chenillé : vise d'abord les aéronefs (radar propre 90 m, portée 120 m), tire au sol avec un effet réduit"
+  ]
+ ]
+}

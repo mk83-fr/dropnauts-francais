@@ -6,6 +6,52 @@ const BASE = new URL(".", import.meta.url).href;
 export default function setup() {
   forceFrench();
   setTimeout(() => { startRetro().catch((e) => console.warn("[francais] retro", e)); }, 3000);
+  setTimeout(() => { startVehicules().catch((e) => console.warn("[francais] vehicules", e)); }, 1500);
+}
+
+// ---------- 3. Noms et descriptions des véhicules (écrits en dur dans le jeu) ----------
+async function startVehicules() {
+  const d = await fetch(BASE + "vehicules.json", { cache: "no-cache" }).then((r) => r.json());
+  const up = (s) => s.toUpperCase();
+  const rules = [];
+  for (const [en, fr] of d.noms) {
+    rules.push([new RegExp("\\b" + esc(en) + "\\b", "g"), fr]);
+    rules.push([new RegExp("\\b" + esc(up(en)) + "\\b", "g"), up(fr)]);
+  }
+  for (const [en, fr] of d.generiques) {
+    const tail = "(?=\\s[A-Z]{1,3}-\\d+\\b|$)";
+    rules.push([new RegExp("\\b" + esc(en) + tail, "g"), fr]);
+    rules.push([new RegExp("\\b" + esc(up(en)) + tail, "g"), up(fr)]);
+  }
+  for (const [en, fr] of d.infos) {
+    rules.push([new RegExp(esc(en), "g"), fr]);
+    rules.push([new RegExp(esc(en[0].toUpperCase() + en.slice(1)), "g"), fr[0].toUpperCase() + fr.slice(1)]);
+  }
+  const quick = /Tank|TANK|Walker|WALKER|Bike|BIKE|Truck|TRUCK|Dozer|DOZER|Ambulance|AMBULANCE|Hover|HOVER|Crawler|CRAWLER|Howitzer|HOWITZER|Half-track|HALF-TRACK|tracked|biped|scout|quad|armoured|4x4|8x8|6x6/;
+  const fix = (node) => {
+    const v = node.nodeValue;
+    if (!v || !quick.test(v)) return;
+    let o = v;
+    for (const [re, fr] of rules) o = o.replace(re, fr);
+    if (o !== v) node.nodeValue = o;
+  };
+  const scan = (root) => {
+    if (root.nodeType === 3) return fix(root);
+    if (root.nodeType !== 1) return;
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    let n; while ((n = w.nextNode())) fix(n);
+  };
+  scan(document.body);
+  let queue = new Set(), pending = false;
+  new MutationObserver((recs) => {
+    for (const r of recs) {
+      if (r.type === "characterData") queue.add(r.target);
+      else r.addedNodes.forEach((n) => queue.add(n));
+    }
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(() => { pending = false; const q = queue; queue = new Set(); q.forEach(scan); });
+  }).observe(document.body, { subtree: true, childList: true, characterData: true });
 }
 
 // ---------- 1. Langue forcée en français ----------
