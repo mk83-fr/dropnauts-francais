@@ -1,4 +1,4 @@
-# Traduction française de Dropnauts (v0.9.8)
+# Traduction française de Dropnauts (v0.9.9)
 
 Mod qui ajoute le français à Dropnauts (version navigateur, beta.dropnauts.com).
 
@@ -18,8 +18,10 @@ Mod qui ajoute le français à Dropnauts (version navigateur, beta.dropnauts.com
 - Chronologie de la campagne, camps ennemis et armées
 - Fiche des soldats, écran d'équipement et ordres des Dropnauts
 - Notifications du jeu, appareils et escadrille, fiche des bâtiments, horaires de travail, commandes, pause de combat, visée des grenades, panneau du vaisseau et flotte
+- Concepteur de véhicules, amélioration groupée des bâtiments, commerce, routes de ravitaillement et transferts du Kestrel
+- Contrôle planétaire, spécialités des colonies, activités des colons, patrouilles, sièges, diplomatie, épaves et événements
 
-Quelques textes secondaires ajoutés récemment au jeu peuvent encore apparaître en anglais.
+Les textes présents dans la version du jeu analysée sont couverts. Une mise à jour de Dropnauts peut ajouter de nouveaux libellés anglais.
 
 ## Contenu du dossier
 
