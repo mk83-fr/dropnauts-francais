@@ -3,13 +3,15 @@ export default function setup() {
   const G = () => window.__game;
   const ship = () => G() && G().campaign && G().campaign.ship;
   let panel = null, msgEl = null;
-  const state = { build: false, god: false };
+  const state = { build: false, god: false, placeAlly: false, placeFoe: false };
+  let placed = 0;
   let buildTimer = null, godTimer = null;
 
   const hub = () => ship() && ship().hub;
   const factions = () => { const c = G() && G().campaign; if (!c || !c.factions) return []; return Object.keys(c.factions).filter((k) => !k.startsWith("sf:")).map((k) => c.factions[k]); };
   const TECHS = ["fortify","agronomy","extraction","fabrication","colonisation","power","medicine","training","soylentProcessing","logistics","lifesupport","bombardment","refitDrills","apRounds","nightOptics","towerMarksman","energyWeapons","reactorEfficiency","damageControl","cryptanalysis","governorAdmin","animalHusbandry","marketNetworks","occupationAdmin","workshopFabrication","armourPlating","advancedArmour","deepSurvey","sortieTurnaround","precisionCAS","tiltrotorRefit","airframeArmour","torpedoDefence","boardingPods","shieldRecharge"];
-  const say = (t) => { if (msgEl) { msgEl.textContent = t; } };
+  let lastMsg = "";
+  const say = (t) => { lastMsg = t; if (msgEl) { msgEl.textContent = t; } };
   const need = (cond, why) => { if (!cond) { say(why); return false; } return true; };
 
   const actions = [
@@ -39,6 +41,8 @@ export default function setup() {
     ["Soigner les blessures de tous", () => { const sq = G() && G().squad; if (!need(sq && sq.length, "Pas d'escouade")) return; let n = 0; for (const u of sq) { if (u.dead || u._dead) continue; if (Array.isArray(u.wounds) && u.wounds.length) { u.wounds.length = 0; n++; } u.limp = 0; u.legHurt = 0; u.armHurt = 0; } say(n + " soldat(s) soigné(s)"); }],
     ["Ressusciter les soldats tombés (en mission)", () => { let n = 0; for (const u of (G() && G().squad) || []) { if (u.dead || u._dead || u.downed || u._downed) { u.dead = u._dead = u.downed = u._downed = false; if (u.maxHp) u.hp = u.maxHp; n++; } } say(n + " soldat(s) relevé(s)"); }],
     ["Combat", null],
+    ["Placer des Dropnauts (clic sur le terrain)", "placeAlly"],
+    ["Placer des ennemis (clic sur le terrain)", "placeFoe"],
     ["Tuer tous les ennemis (en mission)", () => { const g = G(); if (!need(g && g.enemies && g.enemies.length, "Aucun ennemi")) return; let n = 0; for (const e of g.enemies.slice()) { if (e.alive === false || e.dead) continue; try { e.damage(1e6, null, g); n++; } catch (err) { try { e.hp = 0; e.alive = false; n++; } catch (_) {} } } say(n + " ennemi(s) éliminé(s)"); }],
     ["Remplir les grenades", () => { let n = 0; for (const u of friendly()) { if (typeof u.grenades === "number") { u.grenades = Math.max(u.grenades, 4); n++; } } say(n + " soldat(s) réarmés en grenades"); }],
   ];
@@ -66,8 +70,55 @@ export default function setup() {
     }
     return n;
   }
+  function groundAt(ev) {
+    const g = G(); if (!g || !g.pr || !g.nav) return null;
+    const r = g.pr.canvas.getBoundingClientRect();
+    const p = g.pr.screenToGround(ev.clientX - r.left, ev.clientY - r.top);
+    if (!p || !isFinite(p.x) || !isFinite(p.z)) return null;
+    const c = g.nav.nearestFree(p.x, p.z, 6);
+    if (!c) return null;
+    return { x: g.nav.minX + c[0] + 0.5, z: g.nav.minZ + c[1] + 0.5 };
+  }
+  function placeAlly(pt) {
+    const g = G();
+    const ref = (g.squad || []).find((u) => u && u.mesh);
+    if (!ref) return say("Aucun soldat de référence");
+    const Ml = ref.constructor;
+    placed++;
+    const u = new Ml(g.scene, { name: "Renfort " + placed, rank: "Pvt.", role: "rifleman", weapon: "rifle", x: pt.x, z: pt.z, maxHp: 100, mode: "auto" }, "friendly");
+    g.units.push(u);
+    if (g.invalidateTargets) g.invalidateTargets();
+    say("Dropnaut placé (" + placed + ")");
+  }
+  function placeFoe(pt) {
+    const g = G();
+    if (typeof g.spawnEnemy !== "function") return say("Impossible ici");
+    g.spawnEnemy(pt.x, pt.z, { mode: "assault", fixed: true }, "raider");
+    if (g.invalidateTargets) g.invalidateTargets();
+    say("Ennemi placé");
+  }
+  const onWorld = (e) => {
+    if (!(state.placeAlly || state.placeFoe)) return;
+    if (!e.target || e.target.id !== "world") return;
+    if (e.button === 2) { if (e.type === "pointerdown") { state.placeAlly = state.placeFoe = false; render(); say("Placement arrêté"); } e.stopPropagation(); e.preventDefault(); return; }
+    if (e.button !== 0) return;
+    e.stopPropagation(); e.preventDefault();
+    if (e.type !== "pointerdown") return;
+    const g = G();
+    if (!g || !g.active || !g.site) return say("Il faut être en mission au sol");
+    const pt = groundAt(e);
+    if (!pt) return say("Pas de place à cet endroit");
+    try { state.placeAlly ? placeAlly(pt) : placeFoe(pt); } catch (err) { say("Erreur : " + err.message); }
+  };
+  for (const ev of ["pointerdown", "mousedown", "pointerup", "mouseup", "click", "contextmenu"]) addEventListener(ev, onWorld, true);
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && (state.placeAlly || state.placeFoe)) { state.placeAlly = state.placeFoe = false; render(); say("Placement arrêté"); } }, true);
+  function setCursor() { const w = document.getElementById("world"); if (w) w.style.cursor = (state.placeAlly || state.placeFoe) ? "crosshair" : ""; }
+
   function toggle(key) {
+    if (key === "placeAlly" && !state.placeAlly) state.placeFoe = false;
+    if (key === "placeFoe" && !state.placeFoe) state.placeAlly = false;
     state[key] = !state[key];
+    if (key === "placeAlly" || key === "placeFoe") say(state[key] ? "Cliquez sur le terrain · clic droit ou Échap pour arrêter" : "Placement arrêté");
     if (key === "build") {
       clearInterval(buildTimer);
       if (state.build) buildTimer = setInterval(finishAll, 500);
@@ -90,6 +141,7 @@ export default function setup() {
     render();
   }
   function render() {
+    setCursor();
     if (!panel) return;
     panel.innerHTML = "";
     const h = document.createElement("div");
@@ -113,6 +165,7 @@ export default function setup() {
     }
     msgEl = document.createElement("div");
     msgEl.style.cssText = "margin-top:8px;min-height:18px;color:#c9a24a;font-size:12px";
+    msgEl.textContent = lastMsg;
     panel.appendChild(msgEl);
   }
   addEventListener("keydown", (e) => {
