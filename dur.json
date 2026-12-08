@@ -1,0 +1,421 @@
+{
+ "exact": {
+  "Landing": "Atterrissage",
+  "Terrain": "Terrain",
+  "Local time": "Heure locale",
+  "Threat": "Menace",
+  "Quiet": "Calme",
+  "QUIET": "CALME",
+  "Clearing": "Clairière",
+  "Coast": "Côte",
+  "Plains": "Plaines",
+  "Hills": "Collines",
+  "Mountains": "Montagnes",
+  "Population": "Population",
+  "Police": "Police",
+  "Militia": "Milice",
+  "Garrison": "Garnison",
+  "Vehicles": "Véhicules",
+  "Reserve": "Réserve",
+  "RESERVE": "RÉSERVE",
+  "Morale": "Moral",
+  "Authority": "Autorité",
+  "Wilderness": "Nature sauvage",
+  "WILDERNESS": "NATURE SAUVAGE",
+  "Unclaimed": "Non revendiqué",
+  "CALM": "CALME",
+  "High orbit": "Orbite haute",
+  "Low orbit": "Orbite basse",
+  "Docked": "À quai",
+  "In orbit": "En orbite",
+  "Kestrel docked and free.": "Kestrel à quai et disponible.",
+  "Hold supply": "Supply en soute",
+  "Food": "Nourriture",
+  "Crew": "Équipage",
+  "Day / night": "Jour / nuit",
+  "Extract": "Extraire",
+  "Dropnauts to ship": "Dropnauts vers le vaisseau",
+  "Medevac": "Évacuation sanitaire",
+  "wounded out": "évacuer les blessés",
+  "Found Outpost": "Fonder un avant-poste",
+  "Friendlies": "Alliés",
+  "Hostiles": "Hostiles",
+  "Structures": "Bâtiments",
+  "Resources": "Ressources",
+  "Intel": "Renseignement",
+  "Dropnauts and friendly units": "Dropnauts et unités alliées",
+  "Hostiles in sight": "Hostiles en vue",
+  "Structures and the pad": "Bâtiments et piste",
+  "Resources, caches and wrecks": "Ressources, caches et épaves",
+  "Objectives, districts, points of interest and overlays. A question mark: spotted, not yet visited.": "Objectifs, quartiers, points d'intérêt et calques. Un point d'interrogation : repéré, pas encore visité.",
+  "Strafing Run": "Mitraillage",
+  "Bombing Run": "Bombardement",
+  "CAS Orbit": "Orbite d'appui aérien",
+  "Recon Pass": "Passage de reconnaissance",
+  "Rocket Pass": "Passage de roquettes",
+  "Fire Team Drop": "Largage d'une équipe de feu",
+  "guns down a marked line": "mitraille une ligne marquée",
+  "bombs along a marked line: buildings, cover, troops": "bombarde le long d'une ligne marquée : bâtiments, couverts, troupes",
+  "circles a point and engages hostiles for 40 s": "tourne autour d'un point et engage les hostiles pendant 40 s",
+  "high pass that strips the fog along a line": "passage en altitude qui lève le brouillard le long d'une ligne",
+  "the Kestrel rakes a marked line with its rocket pods": "le Kestrel arrose une ligne marquée avec ses paniers de roquettes",
+  "a Kestrel Light sets down on the point, drops up to 3 Dropnauts from the megaship and lifts out": "un Kestrel Light se pose sur le point, dépose jusqu'à 3 Dropnauts du méga-vaisseau et repart",
+  "no craft ready": "aucun appareil prêt",
+  "No contact expected: the site is unnoticed or registered": "Aucun contact attendu : le site est passé inaperçu ou est enregistré",
+  "Autonomous: works the area when idle": "Autonome : travaille dans la zone quand il est inactif",
+  "On sentry": "En sentinelle",
+  "On comms": "À la radio",
+  "Limit reached: one per site": "Limite atteinte : un par site",
+  "power draw": "de consommation électrique",
+  "Mute all": "Tout couper",
+  "Night": "Nuit",
+  "Day": "Jour",
+  "Dawn": "Aube",
+  "Dusk": "Crépuscule",
+  "NIGHT": "NUIT",
+  "DAY": "JOUR",
+  "Weather": "Météo",
+  "Visibility": "Visibilité"
+ },
+ "sub": [
+  [
+   "The Kestrel lands and the Dropnauts walk up the ramp; casualties are carried aboard. Raids keep coming while you are away: the militia, guns and defences you leave fight them off-screen, and a big attack pauses the game with an event.",
+   "Le Kestrel se pose et les Dropnauts montent par la rampe ; les blessés sont portés à bord. Les raids continuent pendant votre absence : la milice, les armes et les défenses laissées sur place les combattent hors écran, et une grosse attaque met le jeu en pause avec un événement."
+  ],
+  [
+   "The Kestrel flies the wounded out to the med ward; they recover aboard and return on a later landing.",
+   "Le Kestrel emmène les blessés à l'infirmerie ; ils se rétablissent à bord et reviennent lors d'un prochain atterrissage."
+  ],
+  [
+   "No casualties to evacuate",
+   "Aucun blessé à évacuer"
+  ],
+  [
+   "Esc or a click outside closes it.",
+   "Échap ou un clic à l'extérieur la ferme."
+  ],
+  [
+   "Quick strikes, the CAS planner",
+   "Frappes rapides, le planificateur d'appui aérien"
+  ],
+  [
+   ", craft and recovery.",
+   ", appareils et récupération."
+  ],
+  [
+   "Expect less sight; an ",
+   "Visibilité réduite ; une "
+  ],
+  [
+   "ash storm",
+   "tempête de cendres"
+  ],
+  [
+   " grounds aircraft.",
+   " cloue les appareils au sol."
+  ],
+  [
+   "The crew and Dropnauts aboard eat from this store every minute. Hydroponics grow a little; colony food airlifted by the Kestrel fills it. Empty: morale crashes and people leave.",
+   "L'équipage et les Dropnauts à bord mangent dans cette réserve chaque minute. L'hydroponie en produit un peu ; la nourriture des colonies montée par le Kestrel la remplit. Vide : le moral s'effondre et des gens partent."
+  ],
+  [
+   "Contact: set ",
+   "Contact : réglez les "
+  ],
+  [
+   " or attack-move to take the fight.",
+   " ou faites une avance offensive pour engager le combat."
+  ],
+  [
+   "Pad stockpile (supply)",
+   "Stock de la piste (supply)"
+  ],
+  [
+   "Kestrel sorties burn no supply.",
+   "Les sorties du Kestrel ne consomment pas de supply."
+  ],
+  [
+   "sorties burn no supply",
+   "les sorties ne consomment pas de supply"
+  ],
+  [
+   "; more as the colony grows)",
+   " ; davantage quand la colonie grandit)"
+  ],
+  [
+   " heavy lander hull",
+   " atterrisseur lourd · coque"
+  ],
+  [
+   "Locked: research ",
+   "Verrouillé : recherchez "
+  ],
+  [
+   " aboard the megaship first",
+   " à bord du méga-vaisseau d'abord"
+  ],
+  [
+   "Locked: unlocks at FOB stage ",
+   "Verrouillé : débloqué au stade de FOB "
+  ],
+  [
+   "Locked: ",
+   "Verrouillé : "
+  ],
+  [
+   "The guard is at full strength",
+   "La garde est au complet"
+  ],
+  [
+   "Name a capital on this world first",
+   "Nommez d'abord une capitale sur ce monde"
+  ]
+ ],
+ "re": [
+  [
+   "^Local time ",
+   "",
+   "Heure locale "
+  ],
+  [
+   "· NIGHT ·",
+   "g",
+   "· NUIT ·"
+  ],
+  [
+   "· DAY ·",
+   "g",
+   "· JOUR ·"
+  ],
+  [
+   "· DAWN ·",
+   "g",
+   "· AUBE ·"
+  ],
+  [
+   "· DUSK ·",
+   "g",
+   "· CRÉPUSCULE ·"
+  ],
+  [
+   "· Night\\b",
+   "g",
+   "· Nuit"
+  ],
+  [
+   "· Day\\b",
+   "g",
+   "· Jour"
+  ],
+  [
+   "· Dawn\\b",
+   "g",
+   "· Aube"
+  ],
+  [
+   "· Dusk\\b",
+   "g",
+   "· Crépuscule"
+  ],
+  [
+   "^Wilderness · ",
+   "",
+   "Nature sauvage · "
+  ],
+  [
+   "^WILDERNESS · ",
+   "",
+   "NATURE SAUVAGE · "
+  ],
+  [
+   "(\\d+)M (\\d+)S\\b",
+   "g",
+   "$1 MIN $2 S"
+  ],
+  [
+   "^(\\d+) of (\\d+) ready$",
+   "",
+   "$1 sur $2 prêts"
+  ],
+  [
+   "Limit reached: (\\d+)/(\\d+) \\(one per (\\d+) colonists",
+   "g",
+   "Limite atteinte : $1/$2 (un pour $3 colons"
+  ],
+  [
+   "Limit reached: (\\d+)/(\\d+) on this FOB \\(at most (\\d+) per site\\)",
+   "g",
+   "Limite atteinte : $1/$2 sur cette FOB (au plus $3 par site)"
+  ],
+  [
+   "one per (\\d+) colonists",
+   "g",
+   "un pour $1 colons"
+  ],
+  [
+   "(\\d+)/(\\d+) here",
+   "g",
+   "$1/$2 ici"
+  ],
+  [
+   "(\\d+(?:[.,]\\d+)?) power draw",
+   "g",
+   "$1 de consommation électrique"
+  ],
+  [
+   "(\\d+) seats",
+   "g",
+   "$1 places"
+  ],
+  [
+   "(\\d+) crewed",
+   "g",
+   "$1 avec équipage"
+  ],
+  [
+   "\\bDAWN IN\\b",
+   "g",
+   "AUBE DANS"
+  ],
+  [
+   "\\bDUSK IN\\b",
+   "g",
+   "CRÉPUSCULE DANS"
+  ],
+  [
+   "\\bDawn in\\b",
+   "g",
+   "Aube dans"
+  ],
+  [
+   "\\bDusk in\\b",
+   "g",
+   "Crépuscule dans"
+  ],
+  [
+   "\\bSIGHT -",
+   "g",
+   "VISIBILITÉ -"
+  ],
+  [
+   "\\b(DEPUIS LE|depuis le|DU|du) (NORTH-?EAST|NORTHEAST)\\b",
+   "g",
+   "$1 NORD-EST"
+  ],
+  [
+   "\\b(DEPUIS LE|depuis le|DU|du) (NORTH-?WEST|NORTHWEST)\\b",
+   "g",
+   "$1 NORD-OUEST"
+  ],
+  [
+   "\\b(DEPUIS LE|depuis le|DU|du) (SOUTH-?EAST|SOUTHEAST)\\b",
+   "g",
+   "$1 SUD-EST"
+  ],
+  [
+   "\\b(DEPUIS LE|depuis le|DU|du) (SOUTH-?WEST|SOUTHWEST)\\b",
+   "g",
+   "$1 SUD-OUEST"
+  ],
+  [
+   "\\b(DEPUIS LE|depuis le|DU|du) NORTH\\b",
+   "g",
+   "$1 NORD"
+  ],
+  [
+   "\\b(DEPUIS LE|depuis le|DU|du) SOUTH\\b",
+   "g",
+   "$1 SUD"
+  ],
+  [
+   "\\b(DEPUIS LE|depuis le|DU|du) EAST\\b",
+   "g",
+   "$1 EST"
+  ],
+  [
+   "\\b(DEPUIS LE|depuis le|DU|du) WEST\\b",
+   "g",
+   "$1 OUEST"
+  ],
+  [
+   "\\b(depuis le) (north-?east|northeast)\\b",
+   "g",
+   "$1 nord-est"
+  ],
+  [
+   "\\b(depuis le) (north-?west|northwest)\\b",
+   "g",
+   "$1 nord-ouest"
+  ],
+  [
+   "\\b(depuis le) (south-?east|southeast)\\b",
+   "g",
+   "$1 sud-est"
+  ],
+  [
+   "\\b(depuis le) (south-?west|southwest)\\b",
+   "g",
+   "$1 sud-ouest"
+  ],
+  [
+   "\\b(depuis le) north\\b",
+   "g",
+   "$1 nord"
+  ],
+  [
+   "\\b(depuis le) south\\b",
+   "g",
+   "$1 sud"
+  ],
+  [
+   "\\b(depuis le) east\\b",
+   "g",
+   "$1 est"
+  ],
+  [
+   "\\b(depuis le) west\\b",
+   "g",
+   "$1 ouest"
+  ],
+  [
+   "^THE SOLAR FLARE AT (.+) PASSED$",
+   "",
+   "L'ÉRUPTION SOLAIRE À $1 EST PASSÉE"
+  ],
+  [
+   "^The solar flare at (.+) passed$",
+   "",
+   "L'éruption solaire à $1 est passée"
+  ],
+  [
+   "^(.+) · Unclaimed · CALM$",
+   "",
+   "$1 · Non revendiqué · CALME"
+  ],
+  [
+   "^(\\d+) / (\\d+) in the hold · pad stockpile (\\d+)",
+   "",
+   "$1 / $2 en soute · stock de la piste $3"
+  ],
+  [
+   "about (\\d+) jumps \\((\\d+) \\+ 1 per 10 units of lane\\)",
+   "g",
+   "environ $1 sauts ($2 + 1 par 10 unités de route)"
+  ],
+  [
+   "(\\d+) / (\\d+) berths aboard · (\\d+) crew · (\\d+) civilians · (\\d+) Dropnauts · morale (\\d+)%",
+   "g",
+   "$1 / $2 couchettes à bord · $3 d'équipage · $4 civils · $5 Dropnauts · moral $6 %"
+  ],
+  [
+   "Needs (\\d+) supply \\((\\d+) in the hold\\)",
+   "g",
+   "Il faut $1 supply ($2 en soute)"
+  ],
+  [
+   "Needs ([\\d,. ]+) cr \\(([\\d,. ]+) held\\)",
+   "g",
+   "Il faut $1 cr ($2 en caisse)"
+  ]
+ ]
+}

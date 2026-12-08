@@ -7,6 +7,65 @@ export default function setup() {
   forceFrench();
   setTimeout(() => { startRetro().catch((e) => console.warn("[francais] retro", e)); }, 3000);
   setTimeout(() => { startVehicules().catch((e) => console.warn("[francais] vehicules", e)); }, 1500);
+  setTimeout(() => { startDur().catch((e) => console.warn("[francais] dur", e)); }, 1500);
+}
+
+// ---------- 4. Textes écrits en dur dans le jeu (panneaux, infobulles, Fil) ----------
+async function startDur() {
+  const d = await fetch(BASE + "dur.json", { cache: "no-cache" }).then((r) => r.json());
+  const exact = d.exact || {};
+  const subs = d.sub || [];
+  const res = (d.re || []).map(([p, f, r]) => [new RegExp(p, f), r]);
+  const tr = (s) => {
+    if (!s || !/[A-Za-z]{2}/.test(s)) return s;
+    const t = s.trim();
+    if (exact[t]) return s.replace(t, exact[t]);
+    let o = s;
+    for (const [en, fr] of subs) if (o.includes(en)) o = o.split(en).join(fr);
+    for (const [re, fr] of res) { re.lastIndex = 0; if (re.test(o)) { re.lastIndex = 0; o = o.replace(re, fr); } }
+    return o;
+  };
+  const trHtml = (h) => h.replace(/>([^<]+)</g, (m, x) => ">" + tr(x) + "<").replace(/^([^<]+)/, (m, x) => tr(x));
+  const ATTRS = ["data-tip", "data-tip-html", "title", "aria-label"];
+  const skip = (el) => el && el.closest && el.closest("#triche-menu, script, style, textarea, input");
+  const fixText = (n) => {
+    if (skip(n.parentElement)) return;
+    const v = n.nodeValue, o = tr(v);
+    if (o !== v) n.nodeValue = o;
+  };
+  const fixAttrs = (el) => {
+    if (skip(el)) return;
+    for (const a of ATTRS) {
+      const v = el.getAttribute(a);
+      if (!v || !/[A-Za-z]{2}/.test(v)) continue;
+      const o = a === "data-tip-html" ? trHtml(v) : tr(v);
+      if (o !== v) el.setAttribute(a, o);
+    }
+  };
+  const scan = (root) => {
+    if (root.nodeType === 3) return fixText(root);
+    if (root.nodeType !== 1) return;
+    fixAttrs(root);
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
+    let n;
+    while ((n = w.nextNode())) { if (n.nodeType === 3) fixText(n); else fixAttrs(n); }
+  };
+  scan(document.body);
+  let queue = new Set(), pending = false;
+  new MutationObserver((recs) => {
+    for (const r of recs) {
+      if (r.type === "characterData") queue.add(r.target);
+      else if (r.type === "attributes") queue.add(r.target);
+      else r.addedNodes.forEach((n) => queue.add(n));
+    }
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(() => {
+      pending = false;
+      const q = queue; queue = new Set();
+      q.forEach((n) => { if (n.nodeType === 1 && q.size > 400) fixAttrs(n); else scan(n); });
+    });
+  }).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTRS });
 }
 
 // ---------- 3. Noms et descriptions des véhicules (écrits en dur dans le jeu) ----------
