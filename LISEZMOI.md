@@ -1,4 +1,4 @@
-# Traduction française de Dropnauts (v0.9.1)
+# Traduction française de Dropnauts (v0.9.8)
 
 Mod qui ajoute le français à Dropnauts (version navigateur, beta.dropnauts.com).
 
@@ -12,12 +12,14 @@ Mod qui ajoute le français à Dropnauts (version navigateur, beta.dropnauts.com
 - Catégories et tuiles de construction, panneau Opérations (programmé, ramassages), extraction, objectifs de la carte, formulaire d'avis
 - Objectifs de mission, notifications de jeu et astuces de chargement
 - Vue Planète (fiches des sites, menaces, factions) et appui aérien (frappes, capsules de largage)
+- Écran Galaxie : carte stellaire, navigation, diplomatie, guerres, indicateurs et Starmanac
+- Noms complets des bâtiments dans les infobulles (les libellés courts des boutons restent adaptés à leur place)
 - Les onze chapitres des tutoriels
 - Chronologie de la campagne, camps ennemis et armées
 - Fiche des soldats, écran d'équipement et ordres des Dropnauts
 - Notifications du jeu, appareils et escadrille, fiche des bâtiments, horaires de travail, commandes, pause de combat, visée des grenades, panneau du vaisseau et flotte
 
-Restent en anglais pour l'instant : les noms complets des bâtiments dans les infobulles et une partie de l'écran Galaxie.
+Quelques textes secondaires ajoutés récemment au jeu peuvent encore apparaître en anglais.
 
 ## Contenu du dossier
 
