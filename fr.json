@@ -6446,6 +6446,7 @@
 "p.views-galaxy.systems_solar_sails":"{length} systèmes · les sauts coûtent de la supply",
 "p.views-galaxy.unclaimed_space":"Espace non revendiqué",
 "p.views-starmanac-view.chapter_keys":"Q / E : chapitre",
+"p.views-starmanac-view.dated_events_newest_first":"{n} événements datés, du plus récent au plus ancien",
 "p.views-starmanac-view.entries":"Entrées",
 "p.views-starmanac-view.history":"Historique",
 "p.views-starmanac-view.new_entries":"Nouvelles entrées",

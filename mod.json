@@ -1,7 +1,7 @@
 {
   "id": "mickael.francais",
   "name": "Traduction française",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Traduit Dropnauts en français. Activez le mod et « Autoriser le code » : le jeu passe en français tout seul, au menu comme en partie.",
   "author": "Mickael",
   "files": {

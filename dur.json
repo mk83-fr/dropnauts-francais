@@ -213,7 +213,27 @@
   "Flame Trench": "Tranchée incendiaire",
   "Soylent Machine": "Machine Soylent",
   "Motor Pool": "Parc automobile",
-  "Military Garage": "Garage militaire"
+  "Military Garage": "Garage militaire",
+  "Entry": "Entrée",
+  "New": "Nouveau",
+  "Survey": "Exploration",
+  "Contract": "Contrat",
+  "Battle": "Bataille",
+  "Faction": "Faction",
+  "Colony": "Colonie",
+  "Builds": "Constructions",
+  "News": "Actualités",
+  "Loss": "Pertes",
+  "War": "Guerre",
+  "Trade": "Commerce",
+  "Banner": "Bannière",
+  "Oath": "Serment",
+  "Siege": "Siège",
+  "Treaty": "Traité",
+  "Flotilla": "Flottille",
+  "Galaxy": "Galaxie",
+  "No dated events mention that.": "Aucun événement daté ne correspond à la recherche.",
+  "Nothing has happened yet. Give it time.": "Il ne s’est encore rien passé. Laissez-lui le temps."
  },
  "sub": [
   [
